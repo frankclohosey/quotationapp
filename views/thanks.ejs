@@ -1,0 +1,6 @@
+<%- include("layout", { title: "Quote Created", body: `
+  <h2>Thanks — your quote has been generated.</h2>
+  <p>Email: <strong>${email}</strong></p>
+  <p>Email sent: <strong>${emailSent ? "Yes" : "No (SMTP not configured)"}</strong></p>
+  <p><a class="link" href="/quick-property-quote/result/${quoteId}">View quote breakdown</a></p>
+` }) %>

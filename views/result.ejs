@@ -1,0 +1,22 @@
+<%- include("layout", { title: "Quote Result", body: `
+  <h2>Quote ${quoteId}</h2>
+  <p><strong>${quoteTypeLabel}</strong></p>
+  <p>Name: ${fullName}<br/>Email: ${email}<br/>Value: €${propertyValue}</p>
+
+  <table class="table">
+    <thead><tr><th>Item</th><th class="amt">Amount</th></tr></thead>
+    <tbody>
+      ${breakdown.items.map(i => `
+        <tr>
+          <td>${i.label}</td>
+          <td class="amt">€${Number(i.amount).toFixed(2)}</td>
+        </tr>
+      `).join("")}
+    </tbody>
+    <tfoot>
+      <tr><td><strong>Total</strong></td><td class="amt"><strong>€${Number(breakdown.total).toFixed(2)}</strong></td></tr>
+    </tfoot>
+  </table>
+
+  <p class="fineprint">Mortgage involved: ${mortgageInvolved ? "Yes" : "No"}</p>
+` }) %>

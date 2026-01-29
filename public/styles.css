@@ -1,0 +1,167 @@
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#475569;
+  --border:rgba(15,23,42,.12);
+  --shadow:0 10px 30px rgba(2,6,23,.08);
+  --radius:18px;
+  --radius-lg:22px;
+  --accent:#2563eb;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background:var(--bg);
+}
+
+/* ---------- Page shell / layout ---------- */
+
+.page-shell{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 56px;
+}
+
+/* Two columns, equal height */
+.page-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: stretch; /* makes columns match height */
+}
+
+/* ---------- Cards ---------- */
+
+.quote-panel{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 26px;
+
+  /* This is what makes the inputs feel less “too long” */
+  max-width: 560px;
+  width: 100%;
+  justify-self: end; /* visually balances against the image on the right */
+}
+
+.image-panel{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow:hidden;
+
+  /* Match the form card height */
+  height: 100%;
+  min-height: 420px;
+}
+
+.image-panel img{
+  width:100%;
+  height:100%;
+  object-fit: cover; /* fill and crop nicely */
+  display:block;
+}
+
+/* ---------- Form styling ---------- */
+
+form{
+  margin:0;
+}
+
+label{
+  display:block;
+  font-weight:700;
+  margin: 0 0 8px;
+}
+
+select,
+input[type="text"],
+input[type="email"],
+input[type="number"]{
+  width:100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background:#fff;
+  font-size:16px;
+  outline:none;
+  margin: 0 0 16px;
+}
+
+select:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus{
+  border-color: rgba(37,99,235,.45);
+  box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+}
+
+/* Checkbox label row */
+label.checkbox{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  margin: 6px 0 18px;
+}
+
+label.checkbox input{
+  width:16px;
+  height:16px;
+  margin:0;
+}
+
+/* Button */
+button{
+  appearance:none;
+  border:none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 16px;
+  cursor:pointer;
+  background: var(--accent);
+  color:#fff;
+  font-weight: 800;
+}
+
+button:hover{ filter: brightness(0.95); }
+
+/* Fine print */
+.fineprint{
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* Error box */
+.error{
+  background: rgba(220,38,38,.08);
+  border: 1px solid rgba(220,38,38,.25);
+  color: #991b1b;
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin: 0 0 14px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px){
+  .page-grid{
+    grid-template-columns: 1fr;
+  }
+  .quote-panel{
+    max-width: 640px;
+    justify-self: center;
+  }
+  .image-panel{
+    min-height: 260px;
+  }
+}

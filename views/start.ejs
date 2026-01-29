@@ -1,0 +1,54 @@
+<%- include("layout", { title: "Start Quote", body: `
+
+<div class="page-shell">
+  <div class="page-grid">
+
+    <!-- LEFT: form -->
+    <div class="quote-panel">
+
+      ${error ? `<div class="error">${error}</div>` : ""}
+
+      <form method="post" action="/quick-property-quote/submit">
+
+        <label>Quote type</label>
+        <select name="quoteType" required>
+          <option value="">Select…</option>
+          <option value="BUY_NEW" ${values.quoteType==="BUY_NEW"?"selected":""}>Buy New Residential</option>
+          <option value="BUY_SECONDHAND" ${values.quoteType==="BUY_SECONDHAND"?"selected":""}>Buy Secondhand Residential</option>
+          <option value="SELL" ${values.quoteType==="SELL"?"selected":""}>Sell Residential Property</option>
+          <option value="REMORTGAGE" ${values.quoteType==="REMORTGAGE"?"selected":""}>Remortgage</option>
+        </select>
+
+        <label>Property value (€)</label>
+        <input name="propertyValue" type="number" min="1" step="0.01" value="${values.propertyValue ?? ""}" required />
+
+        <label class="checkbox">
+          <input name="mortgageInvolved" type="checkbox" value="true" ${values.mortgageInvolved ? "checked" : ""} />
+          Mortgage involved (purchase only)
+        </label>
+
+        <label>Full name</label>
+        <input name="fullName" type="text" value="${values.fullName ?? ""}" required />
+
+        <label>Email</label>
+        <input name="email" type="email" value="${values.email ?? ""}" required />
+
+        <button type="submit">Calculate Quote</button>
+
+        <p class="fineprint">
+          Lite demo (Windows-friendly). No Visual Studio install required.
+          Email only sends if you create a .env file with SMTP settings.
+        </p>
+
+      </form>
+    </div>
+
+    <!-- RIGHT: image -->
+    <aside class="image-panel">
+      <img src="/assets/house.jpg" alt="Modern house exterior" />
+    </aside>
+
+  </div>
+</div>
+
+` }) %>
